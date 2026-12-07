@@ -4,9 +4,11 @@
 
 ## 一句话启动
 
-打开 Codex、TRAE 或豆包工作的对话，复制下面这一条消息。助手会负责拉取项目、读取首次启动说明、检查当前客户端可以做什么，并告诉你还需要哪些信息。
+打开 Codex、TRAE 或豆包工作的**桌面客户端**，在本地会话里复制下面这条消息。助手会拉取项目、打开本机浏览器，并告诉你还需要哪些信息。
 
-> 帮我拉取 https://github.com/pjl05/boss-outreach-skill ，按仓库的 README 和 AGENTS.md 帮我启动。能操作浏览器的话，帮我打开 BOSS 直聘，我自己扫码登录。请一次告诉我还需要提供哪些信息，先帮我预览岗位。
+> 帮我拉取 https://github.com/pjl05/boss-outreach-skill，按 README 和 AGENTS.md 启动。请用「电脑控制」直接操作我电脑上已安装的 Edge 或 Chrome，打开 BOSS 直聘官网，我自己扫码。请一次告诉我还需要提供什么信息，登录后先帮我预览岗位。
+
+如果你有多个浏览器配置，可以直接加一句「用我的 Edge 个人配置」或「用 Chrome 的求职配置」。指定配置后，助手会在对应窗口操作。
 
 通常只要回复想找的**岗位和城市**。公司人数、经验或薪资门槛可以按需补充。如果要自动沟通，再给出每日数量和开始时间。例如：
 
@@ -26,11 +28,13 @@
 
 | 客户端 | 怎么接入 | 怎么运行 |
 | --- | --- | --- |
-| Codex 桌面端 | 按本地项目打开本仓库，使用项目内的 `.agents/skills/boss-outreach` | 发起 `$boss-outreach`。手动验证后，在「定时任务」创建本地任务，指定个人资料、账号、时间和时区。需操作本机浏览器时，让电脑保持唤醒和联网，且桌面端保持运行。 |
-| TRAE | 在设置 → 技能与命令中启用 `.agents` 技能目录，或将整个 `boss-outreach` 文件夹放到项目下的 `.trae/skills/` | 用支持浏览器控制的本地 Agent 会话先做只读预览。能选本地环境的定时任务可复用同一提示语。TraeWork 的外部 Chrome 需连接其浏览器扩展，内置浏览器则在该浏览器内自行扫码。 |
-| 豆包工作 | 将 [SKILL.md](.agents/skills/boss-outreach/SKILL.md) 的正文及你的参数粘贴到工作会话。有企业自定义技能入口的团队可依开放平台文档导入。 | 在可操作的浏览器中由本人扫码。先确认当前版本能复用账号会话、操作网页和保存记录。定时能力以实际客户端入口为准，条件不齐时用手动预览。 |
+| Codex 桌面端 | 按本地项目打开本仓库，使用项目内的 `.agents/skills/boss-outreach` | 本地会话通过电脑控制打开系统里的 Edge 或 Chrome。手动验证后，可创建本地定时任务。需操作本机浏览器时，让电脑保持唤醒和联网，且桌面端保持运行。 |
+| TRAE | 使用桌面端的本地 Agent 会话。需要自动发现技能时，可在设置 → 技能与命令中启用 `.agents` 技能目录。 | 优先用「电脑控制」操作系统里的 Edge 或 Chrome。外部 Chrome 扩展是「浏览器控制」的另一种连接方式，电脑控制可用时可直接从本机打开浏览器。 |
+| 豆包工作 | 在工作会话里选「本地电脑」，再发送上面的一句话。 | 用本地电脑操作已安装的 Edge 或 Chrome，由本人扫码。定时能力以当前客户端入口为准。 |
 
-参考 [Codex 技能](https://learn.chatgpt.com/docs/build-skills)、[Codex 定时任务](https://learn.chatgpt.com/docs/automations)、[TRAE 技能](https://docs.trae.cn/ide_skills)、[TraeWork 浏览器控制](https://docs.trae.cn/work_browser-use)、[TraeWork 定时任务](https://docs.trae.cn/work_automated-tasks)、[豆包工作介绍](https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh)、[豆包技能接入指南](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。
+如果本地电脑控制未连接或无权限，助手会说明卡在哪一步。要改用内置或虚拟浏览器时，先确认你愿意在那个浏览器里另行扫码。
+
+参考 [Codex 技能](https://learn.chatgpt.com/docs/build-skills)、[Codex 定时任务](https://learn.chatgpt.com/docs/automations)、[TRAE 技能](https://docs.trae.cn/ide_skills)、[TraeWork 电脑控制](https://docs.trae.cn/work_computer-use)、[TraeWork 浏览器控制](https://docs.trae.cn/work_browser-use)、[TraeWork 定时任务](https://docs.trae.cn/work_automated-tasks)、[豆包工作介绍](https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh)。
 
 ### 定时任务提示语
 

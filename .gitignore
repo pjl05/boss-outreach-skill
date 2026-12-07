@@ -1,0 +1,7 @@
+.local/
+.DS_Store
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+/config.local.json
